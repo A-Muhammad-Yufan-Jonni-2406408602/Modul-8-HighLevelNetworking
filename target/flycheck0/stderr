@@ -1,58 +1,12 @@
-   0.179305100s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-server"}: cargo::core::compiler::fingerprint: fingerprint error for grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial)/Check { test: false }/TargetInner { name: "grpc-server", doc: true, ..: with_path("C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_server.rs", Edition2021) }
-   0.179357800s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-server"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\Asus\grpc-tutorial\target\debug\.fingerprint\grpc-tutorial-5ca3c7e1f1132983\bin-grpc-server`
-
-Caused by:
-    The system cannot find the file specified. (os error 2)
-
-Stack backtrace:
-   0: git_midx_writer_dump
-   1: git_midx_writer_dump
-   2: git_midx_writer_dump
-   3: git_midx_writer_dump
-   4: git_filter_source_repo
-   5: git_filter_source_repo
-   6: git_filter_source_repo
-   7: git_filter_source_repo
-   8: git_filter_source_repo
-   9: git_filter_source_repo
-  10: git_filter_source_repo
-  11: git_libgit2_prerelease
-  12: <unknown>
-  13: <unknown>
-  14: <unknown>
-  15: <unknown>
-  16: git_midx_writer_dump
-  17: git_filter_source_repo
-  18: git_midx_writer_dump
-  19: BaseThreadInitThunk
-  20: RtlUserThreadStart
-   0.189883100s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-server"}: cargo::core::compiler::fingerprint: fingerprint error for grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial)/Check { test: true }/TargetInner { name: "grpc-server", doc: true, ..: with_path("C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_server.rs", Edition2021) }
-   0.189912500s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-server"}: cargo::core::compiler::fingerprint:     err: failed to read `C:\Users\Asus\grpc-tutorial\target\debug\.fingerprint\grpc-tutorial-4289b5567a112a66\test-bin-grpc-server`
-
-Caused by:
-    The system cannot find the file specified. (os error 2)
-
-Stack backtrace:
-   0: git_midx_writer_dump
-   1: git_midx_writer_dump
-   2: git_midx_writer_dump
-   3: git_midx_writer_dump
-   4: git_filter_source_repo
-   5: git_filter_source_repo
-   6: git_filter_source_repo
-   7: git_filter_source_repo
-   8: git_filter_source_repo
-   9: git_filter_source_repo
-  10: git_filter_source_repo
-  11: git_libgit2_prerelease
-  12: <unknown>
-  13: <unknown>
-  14: <unknown>
-  15: <unknown>
-  16: git_midx_writer_dump
-  17: git_filter_source_repo
-  18: git_midx_writer_dump
-  19: BaseThreadInitThunk
-  20: RtlUserThreadStart
+   0.184322200s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint: stale: changed "C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_client.rs"
+   0.184362200s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint:           (vs) "C:\\Users\\Asus\\grpc-tutorial\\target\\debug\\.fingerprint\\grpc-tutorial-d1138d2a0b7cc7d4\\dep-bin-grpc-client"
+   0.184369000s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 13422459991, nanos: 510299300 } < FileTime { seconds: 13422460003, nanos: 579828600 }
+   0.184597500s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint: fingerprint dirty for grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial)/Check { test: false }/TargetInner { name: "grpc-client", doc: true, ..: with_path("C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_client.rs", Edition2021) }
+   0.184627200s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "C:\\Users\\Asus\\grpc-tutorial\\target\\debug\\.fingerprint\\grpc-tutorial-d1138d2a0b7cc7d4\\dep-bin-grpc-client", reference_mtime: FileTime { seconds: 13422459991, nanos: 510299300 }, stale: "C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_client.rs", stale_mtime: FileTime { seconds: 13422460003, nanos: 579828600 } }))
+   0.212137000s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint: stale: changed "C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_client.rs"
+   0.212158000s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint:           (vs) "C:\\Users\\Asus\\grpc-tutorial\\target\\debug\\.fingerprint\\grpc-tutorial-1cdc4c35999af1ef\\dep-test-bin-grpc-client"
+   0.212164000s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 13422459991, nanos: 510299300 } < FileTime { seconds: 13422460003, nanos: 579828600 }
+   0.212289000s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint: fingerprint dirty for grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial)/Check { test: true }/TargetInner { name: "grpc-client", doc: true, ..: with_path("C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_client.rs", Edition2021) }
+   0.212305100s  INFO prepare_target{force=false package_id=grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial) target="grpc-client"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "C:\\Users\\Asus\\grpc-tutorial\\target\\debug\\.fingerprint\\grpc-tutorial-1cdc4c35999af1ef\\dep-test-bin-grpc-client", reference_mtime: FileTime { seconds: 13422459991, nanos: 510299300 }, stale: "C:\\Users\\Asus\\grpc-tutorial\\src\\grpc_client.rs", stale_mtime: FileTime { seconds: 13422460003, nanos: 579828600 } }))
     Checking grpc-tutorial v0.1.0 (C:\Users\Asus\grpc-tutorial)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.50s
