@@ -367,7 +367,10 @@ pub mod chat_service_client {
         pub async fn chat(
             &mut self,
             request: impl tonic::IntoStreamingRequest<Message = super::ChatMessage>,
-        ) -> std::result::Result<tonic::Response<super::ChatMessage>, tonic::Status> {
+        ) -> std::result::Result<
+            tonic::Response<tonic::codec::Streaming<super::ChatMessage>>,
+            tonic::Status,
+        > {
             self.inner
                 .ready()
                 .await
@@ -380,7 +383,7 @@ pub mod chat_service_client {
             let path = http::uri::PathAndQuery::from_static("/service.ChatService/Chat");
             let mut req = request.into_streaming_request();
             req.extensions_mut().insert(GrpcMethod::new("service.ChatService", "Chat"));
-            self.inner.client_streaming(req, path, codec).await
+            self.inner.streaming(req, path, codec).await
         }
     }
 }
@@ -766,10 +769,16 @@ pub mod chat_service_server {
     /// Generated trait containing gRPC methods that should be implemented for use with ChatServiceServer.
     #[async_trait]
     pub trait ChatService: std::marker::Send + std::marker::Sync + 'static {
+        /// Server streaming response type for the Chat method.
+        type ChatStream: tonic::codegen::tokio_stream::Stream<
+                Item = std::result::Result<super::ChatMessage, tonic::Status>,
+            >
+            + std::marker::Send
+            + 'static;
         async fn chat(
             &self,
             request: tonic::Request<tonic::Streaming<super::ChatMessage>>,
-        ) -> std::result::Result<tonic::Response<super::ChatMessage>, tonic::Status>;
+        ) -> std::result::Result<tonic::Response<Self::ChatStream>, tonic::Status>;
     }
     #[derive(Debug)]
     pub struct ChatServiceServer<T> {
@@ -852,11 +861,12 @@ pub mod chat_service_server {
                     struct ChatSvc<T: ChatService>(pub Arc<T>);
                     impl<
                         T: ChatService,
-                    > tonic::server::ClientStreamingService<super::ChatMessage>
+                    > tonic::server::StreamingService<super::ChatMessage>
                     for ChatSvc<T> {
                         type Response = super::ChatMessage;
+                        type ResponseStream = T::ChatStream;
                         type Future = BoxFuture<
-                            tonic::Response<Self::Response>,
+                            tonic::Response<Self::ResponseStream>,
                             tonic::Status,
                         >;
                         fn call(
@@ -887,7 +897,7 @@ pub mod chat_service_server {
                                 max_decoding_message_size,
                                 max_encoding_message_size,
                             );
-                        let res = grpc.client_streaming(method, req).await;
+                        let res = grpc.streaming(method, req).await;
                         Ok(res)
                     };
                     Box::pin(fut)
